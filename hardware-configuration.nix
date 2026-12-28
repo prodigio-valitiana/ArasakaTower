@@ -14,14 +14,21 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/7d016cd6-03a2-422e-9020-ae3ecb88a16e";
+    { device = "/dev/disk/by-label/SSDROOT";
       fsType = "ext4";
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/0932-EAF0";
+    { device = "/dev/disk/by-label/SSDBOOT";
       fsType = "vfat";
       options = [ "fmask=0022" "dmask=0022" ];
+    };
+
+  # 2TB HDD: Steam games only
+  fileSystems."/games" =
+    { device = "/dev/disk/by-label/GAMES";
+      fsType = "ext4";
+      options = [ "defaults" "nofail" ];
     };
 
   swapDevices = [ ];
