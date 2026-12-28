@@ -1,5 +1,11 @@
-{ pkgs, ... }:
+{ pkgs, username, ... }:
 {
+    # Steam library lives on the HDD mounted at /games (see hardware-configuration.nix)
+    systemd.tmpfiles.rules = [
+        "d /games/SteamLibrary 0755 ${username} users -"
+        "d /games/SteamLibrary/steamapps 0755 ${username} users -"
+    ];
+
     programs.steam = {
         enable = true;
 
